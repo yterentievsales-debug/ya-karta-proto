@@ -1,4 +1,4 @@
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+﻿* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0; background: #fff;
     font-family: "Helvetica Neue", Arial, sans-serif;
@@ -75,3 +75,7 @@ table.mer td:first-child, table.mer th:first-child { width: 47%; padding-right: 
     body { background: #f4f2ee; padding: 24px 0; }
     .wrap { background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,.09); }
   }
+.ml { margin: 0 0 7px; }
+.ml b { font-weight: 600; }
+.ml:last-child { margin-bottom: 0; }
+
