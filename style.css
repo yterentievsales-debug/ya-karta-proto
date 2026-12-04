@@ -67,6 +67,9 @@
   td { padding: 11px 0; border-bottom: 1px solid #f0eee8; }
   td:first-child, th:first-child { width: 34%; }
   .cap2 { font-size: 11px; color: #8a8880; margin-top: 14px; }
+table.mer { font-size: 11.5px; }
+table.mer td, table.mer th { vertical-align: top; }
+table.mer td:first-child, table.mer th:first-child { width: 47%; padding-right: 8px; }
   .proto { font-size: 11px; color: #b3b0a8; text-align: center; padding: 22px 20px 6px; letter-spacing: .04em; }
   @media (min-width: 760px) {
     body { background: #f4f2ee; padding: 24px 0; }
