@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow" data-publish>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Топ с перьями, демо карточки</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="demo-chip">демо</div>
+    <img src="assets/top.jpg" alt="Топ с перьями">
+  </div>
+  <div class="pad">
+    <p class="sku">top01milk.pero</p>
+    <h1>Топ с перьями</h1>
+    <p class="price">18 200 ₽</p>
+
+    <p class="lab">Цвет</p>
+    <div class="swatch"></div>
+
+    <p class="lab">Размер</p>
+    <div class="sizes">
+      <button class="sz" data-s="s">s</button>
+      <button class="sz" data-s="m">m</button>
+      <button class="sz" data-s="xs">xs</button>
+    </div>
+    <p class="stock" id="stock">Выберите размер</p>
+
+    <div class="buy">
+      <div class="qty">
+        <button id="minus" aria-label="меньше">&#8722;</button>
+        <span id="qty">1</span>
+        <button id="plus" aria-label="больше">+</button>
+      </div>
+      <button class="add">В корзину</button>
+      <button class="fav" aria-label="в избранное">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14140f" stroke-width="1.3">
+          <path d="M12 20s-7-4.6-7-9.4A3.9 3.9 0 0 1 12 7.6a3.9 3.9 0 0 1 7 3C19 15.4 12 20 12 20z"/>
+        </svg>
+      </button>
+    </div>
+    <p class="note" id="note">Больше остатка в корзину не добавить. Количество вводится вручную.</p>
+
+    <div class="acc">
+      <div class="item">
+        <button class="head">Детали<span class="chev"></span></button>
+        <div class="pan"><ul>
+          <li>Приталенный силуэт</li>
+          <li>Удлинённая баска</li>
+          <li>Съемное боа из страусиных перьев по низу баски</li>
+          <li>Шлевки на талии для ремня</li>
+        </ul></div>
+      </div>
+      <div class="item">
+        <button class="head">Состав<span class="chev"></span></button>
+        <div class="pan">Основная ткань: полиэстер. Отделка: перо страуса.</div>
+      </div>
+      <div class="item">
+        <button class="head">Уход<span class="chev"></span></button>
+        <div class="pan">Ручная стирка при 30 градусах, без отжима, сушка в расправленном виде.</div>
+      </div>
+      <div class="item open">
+        <button class="head">Размер на модели<span class="chev"></span></button>
+        <div class="pan">
+          <div class="row"><span>Грудь</span><span>82 cm</span></div>
+          <div class="row"><span>Талия</span><span>60 cm</span></div>
+          <div class="row"><span>Бёдра</span><span>87 cm</span></div>
+          <div class="row"><span>Рост</span><span>170 cm</span></div>
+          <div class="row"><span>Размер</span><span>XS</span></div>
+        </div>
+      </div>
+      <div class="item" data-k="table">
+        <button class="head">Таблица размеров<span class="chev"></span></button>
+        <div class="pan">
+          <table>
+            <tr><th>Размер</th><th>Грудь</th><th>Талия</th><th>Бёдра</th></tr>
+            <tr><td>XS</td><td>82</td><td>60</td><td>87</td></tr>
+            <tr><td>S</td><td>86</td><td>64</td><td>91</td></tr>
+            <tr><td>M</td><td>90</td><td>68</td><td>95</td></tr>
+          </table>
+          <p class="cap2">Замеры по телу в сантиметрах. Если вы между размерами, берите больший.</p>
+        </div>
+      </div>
+      <div class="item">
+        <button class="head">Доставка<span class="chev"></span></button>
+        <div class="pan">СДЭК до пункта выдачи или курьером. Срок и стоимость считаются при оформлении.</div>
+      </div>
+    </div>
+    <p class="proto">Прототип карточки товара. Не финальная вёрстка, показываем структуру и логику.</p>
+  </div>
+</div>
+
+<script>
+  var stock = { s: 2, m: 1, xs: 0 };
+  var current = null, qty = 1;
+  var stockEl = document.getElementById('stock');
+  var qtyEl = document.getElementById('qty');
+  var noteEl = document.getElementById('note');
+
+  function render() {
+    if (!current) { stockEl.textContent = 'Выберите размер'; return; }
+    var left = stock[current];
+    if (left === 0) {
+      stockEl.innerHTML = 'Размер ' + current + ': <b>нет в наличии</b>';
+      noteEl.textContent = 'Этого размера сейчас нет. Можно посмотреть соседний или написать нам.';
+    } else {
+      stockEl.innerHTML = 'В наличии <b>' + left + ' шт.</b> Размер ' + current;
+      noteEl.textContent = left === 1
+        ? 'Последняя единица. Больше одной в корзину не добавить.'
+        : 'Больше остатка в корзину не добавить. Количество вводится вручную.';
+    }
+    qtyEl.textContent = qty;
+  }
+
+  document.querySelectorAll('.sz').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.sz').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      current = b.dataset.s;
+      qty = 1;
+      render();
+    });
+  });
+
+  document.getElementById('plus').addEventListener('click', function () {
+    if (!current) return;
+    if (qty < stock[current]) { qty++; render(); }
+  });
+  document.getElementById('minus').addEventListener('click', function () {
+    if (qty > 1) { qty--; render(); }
+  });
+
+  document.querySelectorAll('.head').forEach(function (h) {
+    h.addEventListener('click', function () {
+      var item = h.parentElement;
+      var wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.item').forEach(function (i) { i.classList.remove('open'); });
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  document.querySelector('.fav').addEventListener('click', function () {
+    this.classList.toggle('on');
+  });
+
+  // состояние из адреса, чтобы снимать скриншоты: ?s=s&q=2
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var s = p.get('s');
+    if (s) {
+      var btn = document.querySelector('.sz[data-s="' + s + '"]');
+      if (btn) btn.click();
+      var q = parseInt(p.get('q') || '1', 10);
+      for (var i = 1; i < q; i++) document.getElementById('plus').click();
+    }
+    var open = p.get('open');
+    if (open) {
+      var it = document.querySelector('.item[data-k="' + open + '"] .head');
+      if (it) it.click();
+    }
+  })();
+</script>
+</body>
+</html>
+
